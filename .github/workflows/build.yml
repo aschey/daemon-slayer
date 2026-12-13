@@ -7,10 +7,10 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: macos-27
+          - os: xcode-27
             test: sudo cargo make test-admin
             rustflags: ""
-          - os: macos-27
+          - os: xcode-27
             test: cargo make test
             rustflags: ""
           - os: macos-26
