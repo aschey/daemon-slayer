@@ -62,7 +62,7 @@ pub async fn run_process_as_current_user(
     let uid = cap.get(1).unwrap().as_str().to_string();
     info!("Spawning process as user {uid}");
     let mut args = vec!["launchctl".to_owned(), "asuser".to_owned(), uid];
-    args.extend(cmd_args.into_iter());
+    args.extend(cmd_args);
 
     let output = Command::new("sudo")
         .stdin(Stdio::null())
