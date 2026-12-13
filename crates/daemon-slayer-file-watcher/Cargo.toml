@@ -7,7 +7,6 @@ version = "0.1.0"
 daemon-slayer-core = { workspace = true, features = ["server"] }
 futures = { workspace = true, optional = true }
 notify = { workspace = true, default-features = false, features = [
-  "fsevent-sys",
   "macos_fsevent",
 ] }
 notify-debouncer-mini = { workspace = true, default-features = false }

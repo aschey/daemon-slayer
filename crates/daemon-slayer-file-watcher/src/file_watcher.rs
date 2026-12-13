@@ -5,7 +5,7 @@ use daemon_slayer_core::BoxedError;
 use daemon_slayer_core::server::BroadcastEventStore;
 use daemon_slayer_core::server::background_service::{BackgroundService, ServiceContext};
 use notify::RecommendedWatcher;
-use notify_debouncer_mini::{DebouncedEvent, Debouncer, new_debouncer};
+use notify_debouncer_mini::{DebouncedEventBatch, Debouncer, new_debouncer};
 use tap::TapFallible;
 use tokio::sync::{broadcast, mpsc};
 use tokio_util::future::FutureExt;
@@ -15,8 +15,14 @@ use super::file_watcher_client::FileWatcherClient;
 use crate::file_watcher_builder::FileWatcherBuilder;
 use crate::file_watcher_command::FileWatcherCommand;
 
+#[derive(Debug, Clone)]
+pub enum FileWatcherEvent {
+    Paths(Vec<PathBuf>),
+    Rescan,
+}
+
 pub struct FileWatcher {
-    file_tx: broadcast::Sender<Vec<PathBuf>>,
+    file_tx: broadcast::Sender<FileWatcherEvent>,
     command_tx: mpsc::Sender<FileWatcherCommand>,
     command_rx: mpsc::Receiver<FileWatcherCommand>,
     debouncer: Debouncer<RecommendedWatcher>,
@@ -33,13 +39,21 @@ impl FileWatcher {
 
         let mut debouncer = new_debouncer(
             Duration::from_secs(builder.debounce_seconds),
-            move |events: Result<Vec<DebouncedEvent>, notify::Error>| {
+            move |events: Result<DebouncedEventBatch, notify::Error>| {
                 if let Ok(events) = events.tap_err(|e| error!("File watch error: {e:?}")) {
-                    let paths = events.into_iter().map(|e| e.path).collect();
-                    file_tx_
-                        .send(paths)
-                        .tap_err(|e| warn!("Error sending file paths: {e:?}"))
-                        .ok();
+                    let event = match events {
+                        DebouncedEventBatch::Events(e) => Some(FileWatcherEvent::Paths(
+                            e.into_iter().map(|e| e.path).collect(),
+                        )),
+                        DebouncedEventBatch::Rescan => Some(FileWatcherEvent::Rescan),
+                        _ => None,
+                    };
+                    if let Some(event) = event {
+                        file_tx_
+                            .send(event)
+                            .tap_err(|e| warn!("Error sending file paths: {e:?}"))
+                            .ok();
+                    }
                 }
             },
         )
@@ -69,7 +83,7 @@ impl FileWatcher {
         FileWatcherClient::new(self.command_tx.clone())
     }
 
-    pub fn get_event_store(&self) -> BroadcastEventStore<Vec<PathBuf>> {
+    pub fn get_event_store(&self) -> BroadcastEventStore<FileWatcherEvent> {
         BroadcastEventStore::new(self.file_tx.clone())
     }
 }

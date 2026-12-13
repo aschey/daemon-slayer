@@ -30,12 +30,11 @@ async-trait = { version = "0.1" }
 clap = { version = "4" }
 tracing = "0.1"
 arc-swap = { version = "1" }
-bollard = { version = "0.21" }
-confique = { version = "0.4" }
+bollard = { version = "0.22" }
+confique = { version = "0.5" }
 derivative = "2"
 dyn-clonable = "0.9"
 enumflags2 = "0.7"
-eyre = "0.6"
 owo-colors = { version = "4" }
 serde = { version = "1" }
 spinoff = { version = "0.8" }
@@ -51,13 +50,13 @@ windows-service = { git = "https://github.com/aschey/windows-service-rs", rev = 
 systemd_client = { git = "https://github.com/aschey/systemd-client", rev = "5306cc133e68e54e0b11aaa5478706ba41f4037e" }
 directories = "6"
 launchd = { git = "https://github.com/aschey/launchd", rev = "1c1338dd82346c279f6236252e3f28ae10effc1f" }
-bat = { version = "0.26", default-features = false }
+bat = { version = "0.27", default-features = false }
 edit = "0.1"
 futures = "0.3"
 tap = "1"
 crossterm = { version = "0.29.0" }
-tilia-widget = { git = "https://github.com/aschey/tilia", rev = "a494aa0432cdf8e18f9fbf263bb6ccfa1e966e1b" }
-tilia = { git = "https://github.com/aschey/tilia", rev = "a494aa0432cdf8e18f9fbf263bb6ccfa1e966e1b" }
+tilia-widget = { git = "https://github.com/aschey/tilia", rev = "1c2a177f319efa203691cc110a483ec5dcc41aec" }
+tilia = { git = "https://github.com/aschey/tilia", rev = "1c2a177f319efa203691cc110a483ec5dcc41aec" }
 ratatui = { version = "0.30" }
 background-service = { git = "https://github.com/aschey/background-service-rs", rev = "e932670ce7998022d8cf56a593f2e39c3c0362b5" }
 downcast-rs = { version = "2" }
@@ -69,8 +68,8 @@ strip-ansi-escapes = { version = "0.2" }
 tipsy = { version = "0.7" }
 async-stream = { version = "0.3" }
 color-eyre = "0.6"
-notify = { version = "8", default-features = false }
-notify-debouncer-mini = { version = "0.7", default-features = false }
+notify = { version = "9", default-features = false }
+notify-debouncer-mini = { version = "0.8", default-features = false }
 reqwest = { version = "0.13" }
 tonic = { version = "0.14" }
 tonic-health = { version = "0.14" }
@@ -101,12 +100,12 @@ sd-notify = "0.5"
 sd-listen-fds = { version = "0.2" }
 raunch = { version = "1" }
 image = "0.25"
-tao = "0.37"
-tray-icon = "0.26"
+tao = "0.38"
+tray-icon = "0.28"
 tempfile = "3.27"
 zbus = "6"
 shlex = "2"
 widestring = "1"
-windows-sys = "0.61"
+windows-sys = "0.101"
 axum = "0.8"
 cargo_metadata = "0.23"
